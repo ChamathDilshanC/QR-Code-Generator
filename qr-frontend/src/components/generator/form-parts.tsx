@@ -1,71 +1,11 @@
-import { Sparkles } from "lucide-react"
-import type { FormEvent, ReactNode } from "react"
-import { Button } from "@/components/ui/button"
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
-import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field"
+import { Field, FieldError, FieldLabel } from "@/components/ui/field"
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
 } from "@/components/ui/input-group"
-import { Spinner } from "@/components/ui/spinner"
 import { isHexColor } from "@/lib/qr"
 import { cn } from "@/lib/utils"
-
-/** Two columns: the form on the left, the preview on the right. */
-export function ToolLayout({
-  title,
-  description,
-  onGenerate,
-  isGenerating,
-  preview,
-  children,
-}: {
-  title: string
-  description: string
-  onGenerate: () => void
-  isGenerating: boolean
-  preview: ReactNode
-  children: ReactNode
-}) {
-  const submit = (event: FormEvent) => {
-    event.preventDefault()
-    onGenerate()
-  }
-
-  return (
-    <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)]">
-      <Card>
-        <CardHeader>
-          <CardTitle>{title}</CardTitle>
-          <CardDescription>{description}</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <form onSubmit={submit} noValidate>
-            <FieldGroup>
-              {children}
-              <Button type="submit" block size="lg" disabled={isGenerating}>
-                {isGenerating ? (
-                  <Spinner data-icon="inline-start" />
-                ) : (
-                  <Sparkles data-icon="inline-start" />
-                )}
-                {isGenerating ? "Generating" : "Generate QR code"}
-              </Button>
-            </FieldGroup>
-          </form>
-        </CardContent>
-      </Card>
-      {preview}
-    </div>
-  )
-}
 
 export function Swatches({
   colors,
@@ -92,7 +32,7 @@ export function Swatches({
             onClick={() => onChange(color.value)}
             style={{ backgroundColor: color.value }}
             className={cn(
-              "size-7 cursor-pointer rounded-full ring-1 ring-white/20 transition-transform ring-inset hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+              "size-7 cursor-pointer rounded-full ring-1 ring-black/15 transition-transform ring-inset hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
               selected && "outline-2 outline-offset-2 outline-foreground"
             )}
           />
@@ -118,7 +58,7 @@ export function ColorField({
   const valid = isHexColor(value)
   return (
     <Field data-invalid={!valid || undefined}>
-      <FieldLabel htmlFor={id}>{label}</FieldLabel>
+      <FieldLabel htmlFor={id} className="text-sm font-medium">{label}</FieldLabel>
       <InputGroup>
         <InputGroupAddon>
           <input
@@ -140,7 +80,7 @@ export function ColorField({
         />
       </InputGroup>
       {!valid && (
-        <FieldError>Use a 6-digit hex color, such as #7C4DFF.</FieldError>
+        <FieldError>Use a 6-digit hex color, such as #F06A1D.</FieldError>
       )}
       <Swatches
         colors={presets}

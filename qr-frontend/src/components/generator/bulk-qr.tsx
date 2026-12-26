@@ -31,6 +31,7 @@ import { Progress, ProgressLabel, ProgressValue } from "@/components/ui/progress
 import { Spinner } from "@/components/ui/spinner"
 import { readQrRows, SAMPLE_CSV } from "@/lib/csv"
 import {
+  CLASSIC_STYLE,
   copyPng,
   fileSlug,
   qrBlob,
@@ -69,9 +70,9 @@ const createItem = (label: string, data = "", color = "#000000"): Item => ({
 })
 
 const toSpec = (item: Item): QrSpec => ({
+  ...CLASSIC_STYLE,
   data: item.data,
   dark: item.color,
-  light: "#ffffff",
   size: 600,
   level: "M",
 })
@@ -234,7 +235,7 @@ export function BulkQr() {
 
   return (
     <div className="flex flex-col gap-6">
-      <Card>
+      <Card className="rounded-xl border shadow-none ring-0">
         <CardHeader className="gap-4 md:flex md:items-start md:justify-between">
           <div className="grid gap-1.5">
             <CardTitle>Bulk list</CardTitle>
@@ -311,26 +312,28 @@ export function BulkQr() {
                     placeholder="Link, text, email or phone number"
                   />
                 </Field>
-                <div className="flex h-11 items-center">
-                  <Swatches
-                    colors={COLORS}
-                    value={item.color}
-                    onChange={(color) => update(item.id, { color })}
-                    label={`Color for ${item.label || "row"}`}
-                  />
+                <div className="flex items-center justify-between md:contents">
+                  <div className="flex h-11 items-center">
+                    <Swatches
+                      colors={COLORS}
+                      value={item.color}
+                      onChange={(color) => update(item.id, { color })}
+                      label={`Color for ${item.label || "row"}`}
+                    />
+                  </div>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="md:mb-1"
+                    aria-label={`Remove ${item.label || "row"}`}
+                    disabled={items.length === 1}
+                    onClick={() =>
+                      setItems(items.filter((other) => other.id !== item.id))
+                    }
+                  >
+                    <X />
+                  </Button>
                 </div>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className="mb-1 max-md:justify-self-end"
-                  aria-label={`Remove ${item.label || "row"}`}
-                  disabled={items.length === 1}
-                  onClick={() =>
-                    setItems(items.filter((other) => other.id !== item.id))
-                  }
-                >
-                  <X />
-                </Button>
               </li>
             ))}
           </ul>
@@ -389,7 +392,7 @@ export function BulkQr() {
                 className="animate-in duration-500 fill-mode-backwards fade-in zoom-in-95 motion-reduce:animate-none"
                 style={{ animationDelay: `${Math.min(index, 11) * 50}ms` }}
               >
-                <Card size="sm" className="h-full">
+                <Card size="sm" className="h-full border shadow-none ring-0">
                   <CardContent className="flex h-full flex-col gap-3">
                     {result.url ? (
                       <button
@@ -404,7 +407,7 @@ export function BulkQr() {
                         <img src={result.url} alt="" className="w-full" />
                       </button>
                     ) : (
-                      <p className="flex aspect-square items-center justify-center rounded-lg bg-background/60 p-4 text-center text-sm text-destructive">
+                      <p className="flex aspect-square items-center justify-center rounded-lg bg-muted p-4 text-center text-sm text-destructive">
                         Too much data for one QR code
                       </p>
                     )}
