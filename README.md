@@ -305,10 +305,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 **Chamath Dilshan**
 
-- 🌐 Website: [Your Website](https://your-website.com)
-- 📧 Email: [your.email@example.com](mailto:your.email@example.com)
 - 🐙 GitHub: [@ChamathDilshanC](https://github.com/ChamathDilshanC)
-- 💼 LinkedIn: [Your LinkedIn](https://linkedin.com/in/yourprofile)
 
 ## 🙏 Acknowledgments
 
