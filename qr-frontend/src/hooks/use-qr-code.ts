@@ -1,19 +1,26 @@
 import { useCallback, useEffect, useRef, useState } from "react"
+import { useQrScene } from "@/hooks/use-qr-scene"
 import {
   copyPng,
   drawQr,
+  type PreparedQr,
   prepareQr,
   qrBlob,
   qrErrorMessage,
+  qrSvg,
   type QrSpec,
   saveFile,
 } from "@/lib/qr"
+import type { Shape } from "@/lib/qr-shapes"
 import { toast } from "@/lib/toast"
 
 const LIVE_DELAY = 300
 const LIVE_DURATION = 450
 const GENERATE_DURATION = 1200
 
+/** How a generated code appears: from a 3D shape, or flat. */
+export type QrAnimation = Shape | "flat"
+export type QrFormat = "png" | "svg"
 type Status = "waiting" | "generating" | "ready" | "error"
 
 const noMotion = () =>
@@ -22,24 +29,39 @@ const noMotion = () =>
 
 /**
  * Draws `spec` on a canvas. Edits are drawn live after a short pause;
- * `generate` replays the full build-up with a progress toast.
+ * `generate` plays the full animation with a progress toast.
  */
-export function useQrCode(spec: QrSpec | null, fileName: string) {
+export function useQrCode(
+  spec: QrSpec | null,
+  name: string,
+  animation: QrAnimation
+) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
+  const prepared = useRef<PreparedQr>(undefined)
   const run = useRef(0)
   const liveTimer = useRef<number>(undefined)
   const [status, setStatus] = useState<Status>("waiting")
   const [error, setError] = useState("")
   const [isGenerating, setIsGenerating] = useState(false)
+  const scene = useQrScene()
+  const { play, hide, toggle } = scene
 
-  const draw = useCallback(async (next: QrSpec, duration: number) => {
+  const draw = useCallback(async (
+    next: QrSpec,
+    duration: number,
+    look: QrAnimation = "flat"
+  ) => {
     const id = ++run.current
     try {
       const qr = await prepareQr(next)
       const canvas = canvasRef.current
       if (id !== run.current || !canvas) return
+      prepared.current = qr
       setStatus("generating")
-      if (!noMotion()) {
+      const still = noMotion()
+      const played = !still && look !== "flat" && (await play(qr, look))
+      if (id !== run.current) return
+      if (!still && !played) {
         let elapsed = 0
         let previous = performance.now()
         await new Promise<void>((resolve) => {
@@ -57,6 +79,7 @@ export function useQrCode(spec: QrSpec | null, fileName: string) {
       }
       if (id !== run.current) return
       drawQr(canvas, qr)
+      hide()
       setStatus("ready")
     } catch (cause) {
       if (id === run.current) {
@@ -65,26 +88,27 @@ export function useQrCode(spec: QrSpec | null, fileName: string) {
       }
       throw cause
     }
-  }, [])
+  }, [play, hide])
 
   useEffect(() => {
     if (!spec) return
     const stop = () => {
       window.clearTimeout(liveTimer.current)
       run.current++
+      hide()
     }
     liveTimer.current = window.setTimeout(() => {
       // Shown next to the preview; a toast per keystroke would be noise.
       draw(spec, LIVE_DURATION).catch(() => {})
     }, LIVE_DELAY)
     return stop
-  }, [spec, draw])
+  }, [spec, draw, hide])
 
   const generate = useCallback(() => {
     if (!spec) return
     window.clearTimeout(liveTimer.current)
     setIsGenerating(true)
-    const task = draw(spec, GENERATE_DURATION).finally(() =>
+    const task = draw(spec, GENERATE_DURATION, animation).finally(() =>
       setIsGenerating(false)
     )
     toast.promise(task, {
@@ -96,19 +120,40 @@ export function useQrCode(spec: QrSpec | null, fileName: string) {
         error: qrErrorMessage,
       },
     })
-  }, [spec, draw])
+  }, [spec, draw, animation])
 
-  const download = useCallback(async () => {
+  /** Shows an animation without the toast, for trying them out. */
+  const replay = useCallback(
+    (look: QrAnimation) => {
+      if (!spec) return
+      window.clearTimeout(liveTimer.current)
+      draw(spec, GENERATE_DURATION, look).catch(() => {})
+    },
+    [spec, draw]
+  )
+
+  const toggleShape = useCallback(() => {
+    if (prepared.current && animation !== "flat") {
+      toggle(prepared.current, animation)
+    }
+  }, [animation, toggle])
+
+  const download = useCallback(async (format: QrFormat) => {
     if (!spec) return
+    const fileName = `${name}.${format}`
     try {
-      saveFile(await qrBlob(spec), fileName)
+      const file =
+        format === "svg"
+          ? new Blob([qrSvg(spec)], { type: "image/svg+xml" })
+          : await qrBlob(spec)
+      saveFile(file, fileName)
       toast.success("Download started", { description: fileName })
     } catch (cause) {
       toast.error("Download failed", {
         description: qrErrorMessage(cause),
       })
     }
-  }, [spec, fileName])
+  }, [spec, name])
 
   const copy = useCallback(async () => {
     if (!spec) return
@@ -125,10 +170,16 @@ export function useQrCode(spec: QrSpec | null, fileName: string) {
 
   return {
     canvasRef,
+    sceneRef: scene.canvasRef,
+    isSceneSupported: scene.isSupported,
+    isSceneVisible: scene.isVisible,
+    isShapeOpen: scene.isOpen,
     status: spec ? status : ("waiting" as const),
     error,
     isGenerating,
     generate,
+    replay,
+    toggleShape,
     download,
     copy,
   }

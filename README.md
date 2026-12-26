@@ -24,9 +24,11 @@ _Create stunning QR codes with advanced customization options. Professional-grad
 
 - **📝 Text & URLs** - Convert any text or website URL into QR codes
 - **🎨 Custom Colors** - Choose foreground and background colors with live preview
-- **📏 Size Control** - Adjustable QR code dimensions (200px - 1000px)
+- **🌸 3D Animations** - A tree, heart or globe whose blocks fall into place as your QR code
+- **🧩 Styles** - Templates, gradients, and matrix and corner shapes
+- **📏 Size Control** - 300px, 600px or 1000px
 - **🛡️ Error Correction** - Multiple levels (Low, Medium, Quartile, High)
-- **💾 High-Quality Export** - Download as PNG with crystal-clear quality
+- **💾 High-Quality Export** - Download as PNG or SVG
 
 ### 📱 **Social Media QR Codes**
 
@@ -54,8 +56,7 @@ _Create stunning QR codes with advanced customization options. Professional-grad
 
 ### 🖌️ **Modern UI/UX**
 
-- **🌙 Dark Theme** - Near-black surfaces with violet accents
-- **🤖 3D Robot** - Turns its head and eyes toward the cursor
+- **🤍 Clean Theme** - White surfaces with orange accents
 - **📱 Responsive Design** - Perfect on all devices
 - **⚡ Smooth Animations** - QR codes build up from the centre
 - **🔔 Notifications** - Toasts for downloads, copies and errors
@@ -124,7 +125,8 @@ Visit the live application: **[https://qr-code-generator-3f464.web.app](https://
 
 - **📱 qrcode** - QR code generation
 - **🔔 goey-toast** - Notifications
-- **🤖 Three.js** - 3D robot
+- **🧊 Three.js** - 3D QR code animations
+- **🧭 React Router** - Home and create pages
 - **🎯 React Hooks** - State management
 - **🌈 CSS Animations** - Smooth transitions
 
@@ -135,9 +137,9 @@ QR-Code-Generator/
 ├── 📁 qr-frontend/          # React frontend application
 │   ├── 📁 src/
 │   │   ├── 📁 components/
-│   │   │   ├── 📁 generator/  # Basic, Social, WiFi and Bulk tools
-│   │   │   ├── 📁 hero/       # Navigation and 3D robot
+│   │   │   ├── 📁 generator/  # Text, Social, WiFi and Bulk tools
 │   │   │   └── 📁 ui/         # suiss/ui components
+│   │   ├── 📁 pages/        # Home and create pages
 │   │   ├── 📁 hooks/        # QR drawing and animation
 │   │   ├── 📁 lib/          # QR rendering, CSV and toasts
 │   │   ├── 📄 App.tsx       # Main application
@@ -191,9 +193,9 @@ const wifiConfig = {
 
 ### **Size Options**
 
-- 📱 **Mobile** - 200px
-- 💻 **Desktop** - 300px
-- 🖨️ **Print** - 600px
+- 📱 **Screen** - 300px
+- 💻 **General use** - 600px
+- 🖨️ **Print** - 1000px or SVG
 
 ## 🚀 Deployment
 

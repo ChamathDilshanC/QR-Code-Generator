@@ -1,108 +1,173 @@
-import { Copy, Download, type LucideIcon, TriangleAlert } from "lucide-react"
-import type { ReactNode } from "react"
+import { Copy, Download, ExternalLink, QrCode, TriangleAlert } from "lucide-react"
+import { useState } from "react"
+import { LabeledSelect } from "@/components/generator/content-fields"
 import { Button } from "@/components/ui/button"
-import {
-  Card,
-  CardAction,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
-import {
-  Empty,
-  EmptyDescription,
-  EmptyHeader,
-  EmptyMedia,
-  EmptyTitle,
-} from "@/components/ui/empty"
-import type { useQrCode } from "@/hooks/use-qr-code"
+import { Spinner } from "@/components/ui/spinner"
+import type { QrAnimation, QrFormat, useQrCode } from "@/hooks/use-qr-code"
 import { cn } from "@/lib/utils"
 
-const STATUS_LABEL = {
-  waiting: "Waiting",
-  generating: "Generating",
-  ready: "Ready",
-  error: "Error",
-}
+const SIZES = [300, 600, 1000].map((size) => ({
+  value: String(size),
+  label: `${size} px`,
+}))
+
+const FORMATS = [
+  { value: "png", label: "PNG" },
+  { value: "svg", label: "SVG" },
+]
+
+const ANIMATIONS: { value: QrAnimation; label: string }[] = [
+  { value: "tree", label: "Blossom tree" },
+  { value: "heart", label: "Heart" },
+  { value: "globe", label: "Globe" },
+  { value: "flat", label: "Flat" },
+]
 
 export function QrPreview({
   qr,
-  emptyIcon: EmptyIcon,
-  emptyTitle,
-  emptyDescription,
-  children,
+  size,
+  onSize,
+  animation,
+  onAnimation,
+  link,
+  hint,
 }: {
   qr: ReturnType<typeof useQrCode>
-  emptyIcon: LucideIcon
-  emptyTitle: string
-  emptyDescription: string
-  /** Details shown under the code once it is ready. */
-  children?: ReactNode
+  size: number
+  onSize: (size: number) => void
+  animation: QrAnimation
+  onAnimation: (animation: QrAnimation) => void
+  /** Address to check before printing. */
+  link?: string
+  /** What to do while there is no code yet. */
+  hint: string
 }) {
-  const { canvasRef, status, error, download, copy } = qr
+  const [format, setFormat] = useState<QrFormat>("png")
+  const { canvasRef, status, error, isGenerating, download, copy } = qr
+  const { sceneRef, isSceneSupported, isSceneVisible, isShapeOpen, toggleShape } = qr
   const visible = status === "ready" || status === "generating"
+  const failed = status === "error"
+  const canToggle =
+    isSceneSupported && status === "ready" && animation !== "flat"
+  const Icon = failed ? TriangleAlert : QrCode
 
   return (
-    <Card className="lg:sticky lg:top-24">
-      <CardHeader>
-        <CardTitle>Preview</CardTitle>
-        <CardAction
-          className="flex items-center gap-2 text-sm text-muted-foreground"
-          role="status"
+    <section
+      aria-labelledby="preview-title"
+      className="rounded-xl border lg:sticky lg:top-6"
+    >
+      <h2 id="preview-title" className="border-b px-4 py-3 font-medium">
+        QR code preview
+      </h2>
+      <div className="dotted m-4 rounded-xl border p-4">
+        <div
+          className={cn(
+            "qr-frame relative mx-auto max-w-72 overflow-hidden rounded-xl border",
+            !visible && "hidden"
+          )}
+          data-busy={(isGenerating && !isSceneVisible) || undefined}
         >
-          <span
+          <canvas
+            ref={canvasRef}
+            role="img"
+            aria-label="Generated QR code"
+            className="block h-auto w-full"
+          />
+          <canvas
+            ref={sceneRef}
+            aria-hidden
             className={cn(
-              "size-2 rounded-full bg-muted-foreground/50",
-              status === "generating" && "animate-pulse bg-primary",
-              status === "ready" && "bg-emerald-400",
-              status === "error" && "bg-destructive"
+              "absolute inset-0 size-full transition-opacity duration-300",
+              !isSceneVisible && "opacity-0"
             )}
           />
-          {STATUS_LABEL[status]}
-        </CardAction>
-      </CardHeader>
-      <CardContent className="flex flex-col gap-5">
-        <div className="flex min-h-80 items-center justify-center rounded-xl bg-background/60 p-6 sm:min-h-96">
-          <div
-            className={cn(
-              "qr-frame relative w-full max-w-80 overflow-hidden rounded-xl",
-              !visible && "hidden"
-            )}
-            data-busy={qr.isGenerating || undefined}
-          >
-            <canvas
-              ref={canvasRef}
-              role="img"
-              aria-label="Generated QR code"
-              className="block h-auto w-full"
+          {canToggle && (
+            <button
+              type="button"
+              aria-label={isShapeOpen ? "Show the code" : `Show the ${animation}`}
+              onClick={toggleShape}
+              className="absolute inset-0 cursor-pointer rounded-xl outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset"
             />
-          </div>
-          {!visible && (
-            <Empty className="p-0">
-              <EmptyHeader>
-                <EmptyMedia variant="icon">
-                  {status === "error" ? <TriangleAlert /> : <EmptyIcon />}
-                </EmptyMedia>
-                <EmptyTitle>
-                  {status === "error" ? "Could not generate" : emptyTitle}
-                </EmptyTitle>
-                <EmptyDescription>
-                  {status === "error" ? error : emptyDescription}
-                </EmptyDescription>
-              </EmptyHeader>
-            </Empty>
           )}
         </div>
-        {visible && children}
+        {canToggle && (
+          <p className="mt-3 text-center text-sm text-muted-foreground">
+            {isShapeOpen
+              ? "Tap to see the code"
+              : `Tap the code to see the ${animation}`}
+          </p>
+        )}
+        {!visible && (
+          <div className="mx-auto flex aspect-square max-w-72 flex-col items-center justify-center gap-3 rounded-xl border border-dashed bg-card p-6 text-center text-sm text-muted-foreground">
+            <Icon className="size-8" aria-hidden />
+            <p role="status">{failed ? error : hint}</p>
+          </div>
+        )}
+      </div>
+
+      <div className="flex flex-col gap-4 px-4 pb-4">
+        {link && (
+          <a
+            href={link}
+            target="_blank"
+            rel="noreferrer"
+            className="flex items-center justify-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
+          >
+            <span className="truncate">{link}</span>
+            <ExternalLink className="size-4 shrink-0" aria-hidden />
+          </a>
+        )}
         <div className="grid grid-cols-2 gap-3">
-          <Button block size="lg" disabled={!visible} onClick={download}>
+          <LabeledSelect
+            id="size"
+            label="Size"
+            value={String(size)}
+            onChange={(value) => onSize(Number(value))}
+            options={SIZES}
+          />
+          <LabeledSelect
+            id="format"
+            label="Format"
+            value={format}
+            onChange={(value) => setFormat(value as QrFormat)}
+            options={FORMATS}
+          />
+          <div className="col-span-2">
+            <LabeledSelect
+              id="animation"
+              label="Animation"
+              value={animation}
+              onChange={(value) => onAnimation(value as QrAnimation)}
+              options={ANIMATIONS}
+            />
+          </div>
+        </div>
+        <Button
+          type="submit"
+          size="lg"
+          disabled={isGenerating}
+          className="font-semibold"
+        >
+          {isGenerating && <Spinner data-icon="inline-start" />}
+          {isGenerating ? "Generating" : "Generate QR"}
+        </Button>
+        <div className="flex gap-3">
+          <Button
+            type="button"
+            variant="outline"
+            size="lg"
+            className="flex-1"
+            disabled={!visible}
+            onClick={() => download(format)}
+          >
             <Download data-icon="inline-start" />
             Download
           </Button>
           <Button
-            block
+            type="button"
+            variant="outline"
             size="lg"
-            variant="secondary"
+            className="flex-1"
             disabled={!visible}
             onClick={copy}
           >
@@ -110,7 +175,7 @@ export function QrPreview({
             Copy
           </Button>
         </div>
-      </CardContent>
-    </Card>
+      </div>
+    </section>
   )
 }
