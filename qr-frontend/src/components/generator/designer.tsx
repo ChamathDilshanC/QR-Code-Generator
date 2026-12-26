@@ -109,11 +109,11 @@ export function Designer({ type: shownType }: { type: ContentType | null }) {
     <form
       onSubmit={generate}
       noValidate
-      className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-[minmax(0,1fr)_22rem]"
+      className="grid flex-1 grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_24rem] 2xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_28rem]"
     >
-      <div className="rounded-xl border p-4">
-        <h2 className="mb-3 font-medium">QR code information</h2>
-        <div className="mb-6 grid gap-4 rounded-lg border p-4 sm:grid-cols-2">
+      <div className="px-4 pt-6 sm:px-8 2xl:pb-6">
+        <h2 className="mb-4 text-lg font-semibold">QR code information</h2>
+        <div className="grid gap-4 sm:grid-cols-2">
           <Field className={type === "text" ? "gap-2 sm:col-span-2" : "gap-2"}>
             <FieldLabel htmlFor="name" className="text-sm font-medium">
               File name
@@ -149,6 +149,8 @@ export function Designer({ type: shownType }: { type: ContentType | null }) {
             />
           )}
         </div>
+      </div>
+      <div className="px-4 py-6 sm:px-8 lg:col-start-1 2xl:col-start-2 2xl:border-l">
         <StyleFields
           style={style}
           onChange={updateStyle}

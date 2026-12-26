@@ -13,10 +13,10 @@ export default function SharePage() {
   const spec = useMemo(() => readShareLink(hash), [hash])
 
   return (
-    <div className="flex min-h-svh flex-col bg-muted">
+    <div className="flex min-h-svh flex-col bg-card">
       <SiteHeader />
       <main className="flex flex-1 items-center justify-center px-4 py-10">
-        <div className="flex w-full max-w-sm flex-col gap-5 rounded-2xl border bg-card p-6 text-center shadow-sm">
+        <div className="flex w-full max-w-sm flex-col gap-5 text-center">
           {spec ? (
             <>
               <h1 className="text-xl font-semibold text-balance">

@@ -61,142 +61,144 @@ export function QrPreview({
   return (
     <section
       aria-labelledby="preview-title"
-      className="rounded-xl border lg:sticky lg:top-6"
+      className="border-t px-4 py-6 sm:px-8 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:border-t-0 lg:border-l 2xl:col-start-3 2xl:row-span-1"
     >
-      <h2 id="preview-title" className="border-b px-4 py-3 font-medium">
-        QR code preview
-      </h2>
-      <div className="dotted m-4 rounded-xl border p-4">
-        <div
-          className={cn(
-            "qr-frame relative mx-auto max-w-72 overflow-hidden rounded-xl border",
-            !visible && "hidden"
-          )}
-          data-busy={(isGenerating && !isSceneVisible) || undefined}
-        >
-          <canvas
-            ref={canvasRef}
-            role="img"
-            aria-label="Generated QR code"
-            className="block h-auto w-full"
-          />
-          <canvas
-            ref={sceneRef}
-            aria-hidden
+      <div className="mx-auto max-w-md lg:sticky lg:top-6">
+        <h2 id="preview-title" className="mb-4 text-lg font-semibold">
+          QR code preview
+        </h2>
+        <div className="dotted mb-5 rounded-xl border p-4">
+          <div
             className={cn(
-              "absolute inset-0 size-full transition-opacity duration-300",
-              !isSceneVisible && "opacity-0"
+              "qr-frame relative mx-auto max-w-80 overflow-hidden rounded-xl border",
+              !visible && "hidden"
             )}
-          />
-          {canToggle && (
-            <button
-              type="button"
-              aria-label={isShapeOpen ? "Show the code" : `Show the ${animation}`}
-              onClick={toggleShape}
-              className="absolute inset-0 cursor-pointer rounded-xl outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset"
+            data-busy={(isGenerating && !isSceneVisible) || undefined}
+          >
+            <canvas
+              ref={canvasRef}
+              role="img"
+              aria-label="Generated QR code"
+              className="block h-auto w-full"
             />
+            <canvas
+              ref={sceneRef}
+              aria-hidden
+              className={cn(
+                "absolute inset-0 size-full transition-opacity duration-300",
+                !isSceneVisible && "opacity-0"
+              )}
+            />
+            {canToggle && (
+              <button
+                type="button"
+                aria-label={isShapeOpen ? "Show the code" : `Show the ${animation}`}
+                onClick={toggleShape}
+                className="absolute inset-0 cursor-pointer rounded-xl outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset"
+              />
+            )}
+          </div>
+          {canToggle && (
+            <p className="mx-auto mt-3 w-fit rounded-full bg-card px-3 py-0.5 text-center text-sm text-muted-foreground">
+              {isShapeOpen
+                ? "Tap to see the code"
+                : `Tap the code to see the ${animation}`}
+            </p>
+          )}
+          {!visible && (
+            <div className="mx-auto flex aspect-square max-w-80 flex-col items-center justify-center gap-3 rounded-xl border border-dashed bg-card p-6 text-center text-sm text-muted-foreground">
+              <Icon className="size-8" aria-hidden />
+              <p role="status">{failed ? error : hint}</p>
+            </div>
           )}
         </div>
-        {canToggle && (
-          <p className="mt-3 text-center text-sm text-muted-foreground">
-            {isShapeOpen
-              ? "Tap to see the code"
-              : `Tap the code to see the ${animation}`}
-          </p>
-        )}
-        {!visible && (
-          <div className="mx-auto flex aspect-square max-w-72 flex-col items-center justify-center gap-3 rounded-xl border border-dashed bg-card p-6 text-center text-sm text-muted-foreground">
-            <Icon className="size-8" aria-hidden />
-            <p role="status">{failed ? error : hint}</p>
-          </div>
-        )}
-      </div>
 
-      <div className="flex flex-col gap-4 px-4 pb-4">
-        {link && (
-          <a
-            href={link}
-            target="_blank"
-            rel="noreferrer"
-            className="flex items-center justify-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
-          >
-            <span className="truncate">{link}</span>
-            <ExternalLink className="size-4 shrink-0" aria-hidden />
-          </a>
-        )}
-        <div className="grid grid-cols-2 gap-3">
-          <LabeledSelect
-            id="size"
-            label="Size"
-            value={String(size)}
-            onChange={(value) => onSize(Number(value))}
-            options={SIZES}
-          />
-          <LabeledSelect
-            id="format"
-            label="Format"
-            value={format}
-            onChange={(value) => setFormat(value as QrFormat)}
-            options={FORMATS}
-          />
-          <div className="col-span-2">
+        <div className="flex flex-col gap-4">
+          {link && (
+            <a
+              href={link}
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center justify-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
+            >
+              <span className="truncate">{link}</span>
+              <ExternalLink className="size-4 shrink-0" aria-hidden />
+            </a>
+          )}
+          <div className="grid grid-cols-2 gap-3">
             <LabeledSelect
-              id="animation"
-              label="Animation"
-              value={animation}
-              onChange={(value) => onAnimation(value as QrAnimation)}
-              options={ANIMATIONS}
+              id="size"
+              label="Size"
+              value={String(size)}
+              onChange={(value) => onSize(Number(value))}
+              options={SIZES}
             />
+            <LabeledSelect
+              id="format"
+              label="Format"
+              value={format}
+              onChange={(value) => setFormat(value as QrFormat)}
+              options={FORMATS}
+            />
+            <div className="col-span-2">
+              <LabeledSelect
+                id="animation"
+                label="Animation"
+                value={animation}
+                onChange={(value) => onAnimation(value as QrAnimation)}
+                options={ANIMATIONS}
+              />
+            </div>
           </div>
-        </div>
-        <Button
-          type="submit"
-          size="lg"
-          disabled={isGenerating}
-          className="font-semibold"
-        >
-          {isGenerating && <Spinner data-icon="inline-start" />}
-          {isGenerating ? "Generating" : "Generate QR"}
-        </Button>
-        <div className="flex gap-3">
           <Button
-            type="button"
-            variant="outline"
+            type="submit"
             size="lg"
-            className="flex-1"
-            disabled={!visible}
-            onClick={() => download(format)}
+            disabled={isGenerating}
+            className="font-semibold"
           >
-            <Download data-icon="inline-start" />
-            Download
+            {isGenerating && <Spinner data-icon="inline-start" />}
+            {isGenerating ? "Generating" : "Generate QR"}
           </Button>
-          <Button
-            type="button"
-            variant="outline"
-            size="lg"
-            className="flex-1"
-            disabled={!visible}
-            onClick={copy}
-          >
-            <Copy data-icon="inline-start" />
-            Copy
-          </Button>
-        </div>
-        <ShareDialog
-          spec={spec}
-          name={name}
-          trigger={
+          <div className="flex gap-3">
             <Button
               type="button"
               variant="outline"
               size="lg"
+              className="flex-1"
               disabled={!visible}
+              onClick={() => download(format)}
             >
-              <Share2 data-icon="inline-start" />
-              Share
+              <Download data-icon="inline-start" />
+              Download
             </Button>
-          }
-        />
+            <Button
+              type="button"
+              variant="outline"
+              size="lg"
+              className="flex-1"
+              disabled={!visible}
+              onClick={copy}
+            >
+              <Copy data-icon="inline-start" />
+              Copy
+            </Button>
+          </div>
+          <ShareDialog
+            spec={spec}
+            name={name}
+            trigger={
+              <Button
+                type="button"
+                variant="outline"
+                size="lg"
+                disabled={!visible}
+              >
+                <Share2 data-icon="inline-start" />
+                Share
+              </Button>
+            }
+          />
+        </div>
       </div>
     </section>
   )

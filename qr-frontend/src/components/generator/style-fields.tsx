@@ -70,7 +70,7 @@ function PictureChoice({
     <div
       role="group"
       aria-label={label}
-      className="-m-1 flex gap-3 overflow-x-auto p-1 pb-2"
+      className="-m-1 flex gap-3 p-1 pb-2 max-sm:overflow-x-auto sm:flex-wrap"
     >
       {options.map(({ name, style }, index) => (
         <button
@@ -78,7 +78,7 @@ function PictureChoice({
           type="button"
           aria-pressed={name === selected}
           onClick={() => onSelect(index)}
-          className="group w-24 shrink-0 cursor-pointer rounded-lg border bg-card p-2 text-sm text-muted-foreground transition-colors outline-none hover:border-foreground/25 focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:text-foreground"
+          className="group w-24 shrink-0 cursor-pointer sm:max-w-28 sm:min-w-20 sm:flex-1 rounded-lg border bg-card p-2 text-sm text-muted-foreground transition-colors outline-none hover:border-foreground/25 focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:text-foreground"
         >
           <QrImage
             style={style}
@@ -91,9 +91,18 @@ function PictureChoice({
   )
 }
 
-function Section({ title, children }: { title: string; children: ReactNode }) {
+function Section({
+  title,
+  open,
+  children,
+}: {
+  title: string
+  /** Starts open. */
+  open?: boolean
+  children: ReactNode
+}) {
   return (
-    <details className="group/section border-t">
+    <details open={open} className="group/section border-t">
       <summary className="flex cursor-pointer list-none items-center justify-between rounded-md py-3 font-medium outline-none focus-visible:ring-3 focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden">
         {title}
         <ChevronRight
@@ -160,7 +169,7 @@ export function StyleFields({
 
   return (
     <div>
-      <h3 className="mb-3 font-medium">Templates</h3>
+      <h2 className="mb-4 text-lg font-semibold">Templates</h2>
       <div className="mb-4">
         <PictureChoice
           label="Templates"
@@ -178,7 +187,7 @@ export function StyleFields({
         </Alert>
       )}
 
-      <Section title="Colors">
+      <Section title="Colors" open>
         <div className="grid items-start gap-6 sm:grid-cols-2">
           <ColorField
             id="dark"

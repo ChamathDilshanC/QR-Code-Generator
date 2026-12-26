@@ -239,10 +239,10 @@ export function BulkQr() {
 
   return (
     <div className="flex flex-col gap-6">
-      <Card className="rounded-xl border shadow-none ring-0">
-        <CardHeader className="gap-4 md:flex md:items-start md:justify-between">
+      <Card className="overflow-visible rounded-none py-0 shadow-none ring-0">
+        <CardHeader className="gap-4 px-0 md:flex md:items-start md:justify-between">
           <div className="grid gap-1.5">
-            <CardTitle>Bulk list</CardTitle>
+            <CardTitle className="text-lg font-semibold">Bulk list</CardTitle>
             <CardDescription>
               Add rows by hand, or import a CSV with a data column and an
               optional label column.
@@ -287,7 +287,7 @@ export function BulkQr() {
           </div>
         </CardHeader>
 
-        <CardContent className="flex flex-col gap-5">
+        <CardContent className="flex flex-col gap-5 px-0">
           <ul className="divide-y divide-border">
             {items.map((item) => (
               <li
@@ -389,7 +389,7 @@ export function BulkQr() {
               </Button>
             )}
           </div>
-          <ul className="grid gap-4 min-[420px]:grid-cols-2 md:grid-cols-3 xl:grid-cols-4">
+          <ul className="grid gap-4 min-[420px]:grid-cols-2 md:grid-cols-3 xl:grid-cols-5 2xl:grid-cols-6">
             {results.map((result, index) => (
               <li
                 key={result.item.id}
