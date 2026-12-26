@@ -25,6 +25,7 @@ _Create stunning QR codes with advanced customization options. Professional-grad
 - **📝 Text & URLs** - Convert any text or website URL into QR codes
 - **🎨 Custom Colors** - Choose foreground and background colors with live preview
 - **🌸 3D Animations** - A tree, heart or globe whose blocks fall into place as your QR code
+- **🔗 Sharing** - Send the image, or a link through WhatsApp, Telegram, X or email
 - **🧩 Styles** - Templates, gradients, and matrix and corner shapes
 - **📏 Size Control** - 300px, 600px or 1000px
 - **🛡️ Error Correction** - Multiple levels (Low, Medium, Quartile, High)

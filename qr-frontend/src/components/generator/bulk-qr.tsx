@@ -3,6 +3,7 @@ import {
   Download,
   FileDown,
   Plus,
+  Share2,
   Sparkles,
   Trash2,
   Upload,
@@ -10,6 +11,7 @@ import {
 } from "lucide-react"
 import { type ChangeEvent, useCallback, useEffect, useRef, useState } from "react"
 import { Swatches } from "@/components/generator/form-parts"
+import { ShareDialog } from "@/components/generator/share-dialog"
 import { Button } from "@/components/ui/button"
 import {
   Card,
@@ -50,6 +52,7 @@ interface Item {
 
 interface Result {
   item: Item
+  spec: QrSpec
   /** Null when the data does not fit in a QR code. */
   url: string | null
 }
@@ -105,13 +108,14 @@ export function BulkQr() {
       const valid = source.filter((item) => item.data.trim())
       const next: Result[] = []
       for (const item of valid) {
+        const spec = toSpec(item)
         let url: string | null = null
         try {
-          url = (await renderQr(toSpec(item))).toDataURL("image/png")
+          url = (await renderQr(spec)).toDataURL("image/png")
         } catch {
           // Reported on the item's own card so the others still finish.
         }
-        next.push({ item, url })
+        next.push({ item, spec, url })
         if (onProgress) {
           onProgress((next.length / valid.length) * 100)
           // Keeps the bar readable for short lists and the page responsive.
@@ -440,6 +444,20 @@ export function BulkQr() {
                       >
                         <Copy />
                       </Button>
+                      <ShareDialog
+                        spec={result.spec}
+                        name={`${fileSlug(result.item.label)}-qrcode`}
+                        trigger={
+                          <Button
+                            size="icon-sm"
+                            variant="secondary"
+                            aria-label={`Share ${result.item.label}`}
+                            disabled={!result.url}
+                          >
+                            <Share2 />
+                          </Button>
+                        }
+                      />
                     </div>
                   </CardContent>
                 </Card>

@@ -1,9 +1,11 @@
-import { Copy, Download, ExternalLink, QrCode, TriangleAlert } from "lucide-react"
+import { Copy, Download, ExternalLink, QrCode, Share2, TriangleAlert } from "lucide-react"
 import { useState } from "react"
 import { LabeledSelect } from "@/components/generator/content-fields"
+import { ShareDialog } from "@/components/generator/share-dialog"
 import { Button } from "@/components/ui/button"
 import { Spinner } from "@/components/ui/spinner"
 import type { QrAnimation, QrFormat, useQrCode } from "@/hooks/use-qr-code"
+import type { QrSpec } from "@/lib/qr"
 import { cn } from "@/lib/utils"
 
 const SIZES = [300, 600, 1000].map((size) => ({
@@ -25,6 +27,8 @@ const ANIMATIONS: { value: QrAnimation; label: string }[] = [
 
 export function QrPreview({
   qr,
+  spec,
+  name,
   size,
   onSize,
   animation,
@@ -33,6 +37,9 @@ export function QrPreview({
   hint,
 }: {
   qr: ReturnType<typeof useQrCode>
+  spec: QrSpec | null
+  /** File name without its extension. */
+  name: string
   size: number
   onSize: (size: number) => void
   animation: QrAnimation
@@ -175,6 +182,21 @@ export function QrPreview({
             Copy
           </Button>
         </div>
+        <ShareDialog
+          spec={spec}
+          name={name}
+          trigger={
+            <Button
+              type="button"
+              variant="outline"
+              size="lg"
+              disabled={!visible}
+            >
+              <Share2 data-icon="inline-start" />
+              Share
+            </Button>
+          }
+        />
       </div>
     </section>
   )
