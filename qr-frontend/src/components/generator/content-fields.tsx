@@ -83,7 +83,7 @@ export function TextFields({
         value={text}
         onChange={(event) => onChange(event.target.value)}
         placeholder="https://example.com"
-        className="max-h-60 min-h-24 border-border bg-card"
+        className="max-h-60 min-h-24 2xl:min-h-40 border-border bg-card"
       />
     </Field>
   )

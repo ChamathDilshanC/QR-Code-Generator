@@ -11,12 +11,68 @@
 
 _Create stunning QR codes with advanced customization options. Professional-grade tools for all your QR code needs._
 
-[🚀 **Live Demo**](https://qr-code-generator-3f464.web.app) | [📱 **Try Now**](https://qr-code-generator-3f464.web.app) | [⭐ **Star on GitHub**](https://github.com/ChamathDilshanC/QR-Code-Generator)
+[🚀 **Live Demo**](https://qr-code-generator-dun-nu.vercel.app) | [📱 **Try Now**](https://qr-code-generator-dun-nu.vercel.app) | [⭐ **Star on GitHub**](https://github.com/ChamathDilshanC/QR-Code-Generator)
 
 </div>
 <div align="center">
 <img width="300" height="300" alt="image" src="https://github.com/user-attachments/assets/efc08cc3-da8d-4995-9429-1a73ee0e6cdd" />
 </div>
+
+## 📸 Screenshots
+
+### 🏠 Home
+
+A short introduction with sample codes and one button that opens the generator.
+
+![Home page with sample QR codes](docs/screenshots/home.png)
+
+### 🎨 Create a QR code
+
+Type a link or text on the left, pick a template or your own colors in the middle, and watch the preview update on the right. Download the code as PNG or SVG, copy it, or share it.
+
+![Generator page with form, templates and live preview](docs/screenshots/create.png)
+
+### 🌸 3D animations
+
+**Generate QR** builds a tree, heart or globe from the blocks of your code, then drops them into place. Tap the finished code to see the shape again.
+
+| Blossom tree | Heart | Globe |
+| :---: | :---: | :---: |
+| ![Blossom tree made of blocks](docs/screenshots/animation-tree.png) | ![Heart made of blocks](docs/screenshots/animation-heart.png) | ![Globe made of blocks](docs/screenshots/animation-globe.png) |
+
+### 📱 Social profiles
+
+Choose a platform and enter a username. The code uses the platform's color and has its logo in the middle.
+
+![Social QR code for an Instagram profile](docs/screenshots/social.png)
+
+### 📶 WiFi
+
+Enter the network name and password. Guests scan the code to join without typing anything.
+
+![WiFi QR code form](docs/screenshots/wifi.png)
+
+### 📊 Bulk
+
+Add rows by hand or import a CSV file, then download the codes one by one or all together.
+
+![Bulk list with two generated QR codes](docs/screenshots/bulk.png)
+
+### 🔗 Share
+
+Send the image, or a link by WhatsApp, Telegram, X or email. WiFi codes are shared only as an image, so passwords stay out of links.
+
+![Share options](docs/screenshots/share-dialog.png)
+
+The link opens a page that shows the code, what it contains and a download button.
+
+![Page that opens from a shared link](docs/screenshots/share-page.png)
+
+### 📲 On a phone
+
+| Home | Create | Preview |
+| :---: | :---: | :---: |
+| ![Home page on a phone](docs/screenshots/mobile-home.png) | ![Generator on a phone](docs/screenshots/mobile-create.png) | ![Preview on a phone](docs/screenshots/mobile-preview.png) |
 
 ## ✨ Features
 
@@ -37,7 +93,8 @@ _Create stunning QR codes with advanced customization options. Professional-grad
 - **🐦 Twitter/X** - Social media integration
 - **💼 LinkedIn** - Professional networking
 - **📘 Facebook** - Social connections
-- **🎵 TikTok** - Content sharing
+- **▶️ YouTube** - Channel links
+- **🐙 GitHub** - Developer profiles
 
 ### 📶 **WiFi QR Codes**
 
@@ -50,7 +107,7 @@ _Create stunning QR codes with advanced customization options. Professional-grad
 
 - **📋 Batch Processing** - Generate multiple QR codes simultaneously
 - **📄 CSV Import** - Upload data from spreadsheets
-- **💾 Bulk Download** - Export all codes as ZIP archive
+- **💾 Bulk Download** - Save every code with one click
 - **⚡ Fast Processing** - Optimized for large datasets
 
 ## 🎨 Design Features
@@ -103,7 +160,7 @@ firebase emulators:start
 
 ### 🌐 Live Demo
 
-Visit the live application: **[https://qr-code-generator-3f464.web.app](https://qr-code-generator-3f464.web.app)**
+Visit the live application: **[https://qr-code-generator-dun-nu.vercel.app](https://qr-code-generator-dun-nu.vercel.app)**
 
 ## 🛠️ Tech Stack
 
@@ -127,7 +184,7 @@ Visit the live application: **[https://qr-code-generator-3f464.web.app](https://
 - **📱 qrcode** - QR code generation
 - **🔔 goey-toast** - Notifications
 - **🧊 Three.js** - 3D QR code animations
-- **🧭 React Router** - Home and create pages
+- **🧭 React Router** - Home, create and share pages
 - **🎯 React Hooks** - State management
 - **🌈 CSS Animations** - Smooth transitions
 
@@ -140,7 +197,7 @@ QR-Code-Generator/
 │   │   ├── 📁 components/
 │   │   │   ├── 📁 generator/  # Text, Social, WiFi and Bulk tools
 │   │   │   └── 📁 ui/         # suiss/ui components
-│   │   ├── 📁 pages/        # Home and create pages
+│   │   ├── 📁 pages/        # Home, create and share pages
 │   │   ├── 📁 hooks/        # QR drawing and animation
 │   │   ├── 📁 lib/          # QR rendering, CSV and toasts
 │   │   ├── 📄 App.tsx       # Main application

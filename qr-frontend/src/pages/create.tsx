@@ -23,7 +23,7 @@ export default function CreatePage() {
   if (type === "bulk" && !bulkOpened) setBulkOpened(true)
 
   return (
-    <div className="min-h-svh bg-muted">
+    <div className="flex min-h-svh flex-col bg-card">
       <SiteHeader>
         <nav aria-label="Breadcrumb" className="text-sm max-sm:hidden">
           <Link
@@ -39,47 +39,40 @@ export default function CreatePage() {
         </nav>
       </SiteHeader>
 
-      <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-10">
-        <div className="rounded-2xl border bg-card shadow-sm">
-          <h1 className="border-b px-4 py-4 text-xl font-semibold sm:px-6">
-            Create QR code
+      <main className="flex flex-1 flex-col">
+        <div className="flex flex-col gap-3 border-b bg-linear-to-r from-brand/5 to-brand/20 px-4 py-4 sm:px-8 md:flex-row md:items-center md:justify-between">
+          <h1 id="qr-type" className="text-lg font-medium">
+            What type of QR code do you want to create?
           </h1>
-          <div className="flex flex-col gap-5 p-4 sm:p-6">
-            <div className="flex flex-col gap-3 rounded-xl bg-linear-to-r from-brand/5 to-brand/20 p-3 md:flex-row md:items-center md:justify-between md:ps-4">
-              <h2 id="qr-type" className="font-medium">
-                What type of QR code do you want to create?
-              </h2>
-              <ToggleGroup
-                aria-labelledby="qr-type"
-                value={[type]}
-                onValueChange={([value]) =>
-                  value && setParams({ type: value }, { replace: true })
-                }
-                className="grid grid-cols-2 max-md:w-full sm:grid-cols-4"
+          <ToggleGroup
+            aria-labelledby="qr-type"
+            value={[type]}
+            onValueChange={([value]) =>
+              value && setParams({ type: value }, { replace: true })
+            }
+            className="grid grid-cols-2 max-md:w-full sm:grid-cols-4"
+          >
+            {TYPES.map(({ id, name, icon: Icon }) => (
+              <ToggleGroupItem
+                key={id}
+                value={id}
+                className="rounded-full bg-card aria-pressed:bg-foreground! aria-pressed:text-background!"
               >
-                {TYPES.map(({ id, name, icon: Icon }) => (
-                  <ToggleGroupItem
-                    key={id}
-                    value={id}
-                    className="rounded-full bg-card aria-pressed:bg-foreground! aria-pressed:text-background!"
-                  >
-                    <Icon aria-hidden />
-                    {name}
-                  </ToggleGroupItem>
-                ))}
-              </ToggleGroup>
-            </div>
-
-            <div hidden={type === "bulk"}>
-              <Designer type={type === "bulk" ? null : type} />
-            </div>
-            {bulkOpened && (
-              <div hidden={type !== "bulk"}>
-                <BulkQr />
-              </div>
-            )}
-          </div>
+                <Icon aria-hidden />
+                {name}
+              </ToggleGroupItem>
+            ))}
+          </ToggleGroup>
         </div>
+
+        <div hidden={type === "bulk"} className="flex flex-1 flex-col">
+          <Designer type={type === "bulk" ? null : type} />
+        </div>
+        {bulkOpened && (
+          <div hidden={type !== "bulk"} className="px-4 py-6 sm:px-8">
+            <BulkQr />
+          </div>
+        )}
       </main>
       <GooeyToaster
         position="bottom-right"
