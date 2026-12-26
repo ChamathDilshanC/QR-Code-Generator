@@ -89,7 +89,8 @@ export function Designer({ type: shownType }: { type: ContentType | null }) {
       logo: { svg: platform.logo, color: platform.color },
     }
   }, [missing, style, type, data, size, level, platform])
-  const qr = useQrCode(spec, fileSlug(name, suggestedName), animation)
+  const fileName = fileSlug(name, suggestedName)
+  const qr = useQrCode(spec, fileName, animation)
 
   const generate = (event: FormEvent) => {
     event.preventDefault()
@@ -158,6 +159,8 @@ export function Designer({ type: shownType }: { type: ContentType | null }) {
 
       <QrPreview
         qr={qr}
+        spec={spec}
+        name={fileName}
         size={size}
         onSize={setSize}
         animation={animation}

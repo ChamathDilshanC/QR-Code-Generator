@@ -4,6 +4,7 @@ import { HomePage } from "@/pages/home"
 
 // Loaded separately so the home page stays small.
 const CreatePage = lazy(() => import("@/pages/create"))
+const SharePage = lazy(() => import("@/pages/share"))
 
 function App() {
   return (
@@ -12,6 +13,7 @@ function App() {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/create" element={<CreatePage />} />
+          <Route path="/share" element={<SharePage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </Suspense>
