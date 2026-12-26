@@ -24,7 +24,7 @@ _Create stunning QR codes with advanced customization options. Professional-grad
 
 - **📝 Text & URLs** - Convert any text or website URL into QR codes
 - **🎨 Custom Colors** - Choose foreground and background colors with live preview
-- **📏 Size Control** - Adjustable QR code dimensions (200px - 600px)
+- **📏 Size Control** - Adjustable QR code dimensions (200px - 1000px)
 - **🛡️ Error Correction** - Multiple levels (Low, Medium, Quartile, High)
 - **💾 High-Quality Export** - Download as PNG with crystal-clear quality
 
@@ -54,10 +54,11 @@ _Create stunning QR codes with advanced customization options. Professional-grad
 
 ### 🖌️ **Modern UI/UX**
 
-- **✨ Glass Morphism** - Contemporary design language
-- **🌈 Gradient Animations** - Smooth color transitions
+- **🌙 Dark Theme** - Near-black surfaces with violet accents
+- **🤖 3D Robot** - Turns its head and eyes toward the cursor
 - **📱 Responsive Design** - Perfect on all devices
-- **⚡ Smooth Animations** - Typing effects and transitions
+- **⚡ Smooth Animations** - QR codes build up from the centre
+- **🔔 Notifications** - Toasts for downloads, copies and errors
 
 ### 🎯 **Advanced Customization**
 
@@ -111,6 +112,7 @@ Visit the live application: **[https://qr-code-generator-3f464.web.app](https://
 - **🎨 Tailwind CSS** - Utility-first styling
 - **⚡ Vite** - Lightning-fast build tool
 - **🎭 Lucide React** - Beautiful icons
+- **🧩 suiss/ui** - Accessible UI components
 
 ### **Backend**
 
@@ -121,6 +123,8 @@ Visit the live application: **[https://qr-code-generator-3f464.web.app](https://
 ### **Libraries**
 
 - **📱 qrcode** - QR code generation
+- **🔔 goey-toast** - Notifications
+- **🤖 Three.js** - 3D robot
 - **🎯 React Hooks** - State management
 - **🌈 CSS Animations** - Smooth transitions
 
@@ -130,13 +134,14 @@ Visit the live application: **[https://qr-code-generator-3f464.web.app](https://
 QR-Code-Generator/
 ├── 📁 qr-frontend/          # React frontend application
 │   ├── 📁 src/
-│   │   ├── 📁 components/   # Reusable UI components
-│   │   │   ├── 📄 QRCodeGenerator.tsx
-│   │   │   ├── 📄 SocialMediaQR.tsx
-│   │   │   ├── 📄 WiFiQR.tsx
-│   │   │   └── 📄 BulkQR.tsx
+│   │   ├── 📁 components/
+│   │   │   ├── 📁 generator/  # Basic, Social, WiFi and Bulk tools
+│   │   │   ├── 📁 hero/       # Navigation and 3D robot
+│   │   │   └── 📁 ui/         # suiss/ui components
+│   │   ├── 📁 hooks/        # QR drawing and animation
+│   │   ├── 📁 lib/          # QR rendering, CSV and toasts
 │   │   ├── 📄 App.tsx       # Main application
-│   │   └── 📄 index.css     # Global styles
+│   │   └── 📄 index.css     # Theme and global styles
 │   ├── 📄 package.json
 │   └── 📄 vite.config.ts
 ├── 📁 functions/            # Firebase Cloud Functions
